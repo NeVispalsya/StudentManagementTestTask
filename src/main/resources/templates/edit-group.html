@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Group</title>
+</head>
+<body>
+
+<h2>Edit Group</h2>
+
+<form th:action="@{/group/update}" method="post">
+    <input type="hidden" name="id" th:value="${group.id}" />
+
+    <input type="text" name="name" th:value="${group.name}" />
+    <input type="text" name="nameFaculty" th:value="${group.nameFaculty}" />
+
+    <button type="submit">Update</button>
+</form>
+
+</body>
+</html>

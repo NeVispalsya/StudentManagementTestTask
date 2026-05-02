@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>All Students</title>
+</head>
+<body>
+
+<h2>All Students</h2>
+
+<a href="/student/create-page">Create Student</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Surname</th>
+        <th>Group</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="s : ${students}">
+        <td th:text="${s.id}"></td>
+        <td th:text="${s.firstName}"></td>
+        <td th:text="${s.lastName}"></td>
+        <td th:text="${s.surName}"></td>
+
+        <!-- SAFE GROUP ACCESS -->
+        <td th:text="${s.group != null ? s.group.name : 'NO GROUP'}"></td>
+
+        <td>
+            <a th:href="@{/student/edit-page(id=${s.id})}">Edit</a>
+
+            <form th:action="@{/student/delete}" method="post" style="display:inline;">
+                <input type="hidden" name="idStudent" th:value="${s.id}"/>
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>

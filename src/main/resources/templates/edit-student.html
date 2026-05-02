@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Student</title>
+</head>
+<body>
+
+<h2>Edit Student</h2>
+
+<form th:action="@{/student/update}" method="post">
+    <input type="hidden" name="idStudent" th:value="${student.id}" />
+
+    <input type="text" name="fName" th:value="${student.firstName}" />
+    <input type="text" name="lName" th:value="${student.lastName}" />
+    <input type="text" name="sName" th:value="${student.surName}" />
+    <select name="numGroup">
+        <option th:each="g : ${groups}"
+                th:value="${g.id}"
+                th:text="${g.name}"
+                th:selected="${g.id == student.numberGroup.id}">
+        </option>
+    </select>
+
+    <button type="submit">Update</button>
+</form>
+
+</body>
+</html>
